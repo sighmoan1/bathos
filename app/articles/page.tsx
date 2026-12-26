@@ -4,7 +4,7 @@ import styles from "./reading.module.css"
 
 export const metadata: Metadata = {
   title: "Articles | Bathos",
-  description: "Browse all Bathos articles and read at your own pace.",
+  description: "Browse Bathos essays and experiments on AI agents, public services, institutions, software development and philosophy.",
   alternates: { canonical: "https://bathos.org/articles/" },
 }
 
