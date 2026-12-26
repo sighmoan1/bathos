@@ -1,5 +1,22 @@
+import type { Metadata } from "next"
 import { getAllArticles, getAllTags } from "@/lib/articles"
 import { SwipeFeed } from "@/components/swipe-feed"
+
+export const metadata: Metadata = {
+  title: "Bathos | AI, public services and institutions",
+  description: "Independent writing and experiments on AI agents, public services, institutions, software development and philosophy.",
+  alternates: {
+    canonical: "https://bathos.org/",
+    types: { "application/rss+xml": "https://bathos.org/rss.xml", "application/json": "https://bathos.org/articles.json" },
+  },
+  openGraph: {
+    title: "Bathos | AI, public services and institutions",
+    description: "Independent writing and experiments on AI agents, public services, institutions, software development and philosophy.",
+    url: "https://bathos.org/",
+    siteName: "Bathos",
+    type: "website",
+  },
+}
 
 export default function Home() {
   const articles = getAllArticles()

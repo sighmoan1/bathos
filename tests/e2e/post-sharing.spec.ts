@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test'
 import fs from 'node:fs'
+import { articleMetadata } from '../../lib/article-seo'
+import { getArticleBySlug } from '../../lib/articles'
 import { current, currentTitle, openMenuItem, readButton } from './feed-helpers'
 
 const slugs = fs.readdirSync('content').filter(name => name.endsWith('.md')).map(name => name.slice(0, -3))
@@ -14,7 +16,7 @@ test('every exported permalink renders content, metadata and survives reload des
     const heading = page.locator('article h1')
     await expect(heading).toBeVisible()
     const title = await heading.textContent()
-    await expect(page).toHaveTitle(`${title} | Bathos`)
+    await expect(page).toHaveTitle(articleMetadata(getArticleBySlug(slug)!).title as string)
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://bathos.org/posts/${encodeURIComponent(slug)}/`)
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title!)
     await page.reload()
