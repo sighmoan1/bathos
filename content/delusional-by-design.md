@@ -1,7 +1,7 @@
 ---
 title: Delusional by design
 description: If "AI psychosis" is an observable outcome, we can work backwards to understand what is causing it.
-date: 2026-12-26
+date: "2026-12-26"
 tags:
   - AI
   - design
